@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universitário na Cozinha - A3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <img src="logo.png" alt="Logo" class="logo-marca">
+        <h1>Universitário na Cozinha</h1>
+        <nav class="container-menu">
+            <a href="#" onclick="aba('Receitas')">Receitas</a>
+            <a href="#" onclick="aba('Dicas')">Dicas</a>
+            <a href="#" onclick="mostrar('secao-sobre')">Sobre</a>
+        </nav>
+    </header>
+
+    <section id="secao-sobre" class="modal-sobre" style="display: none;">
+        <div class="conteudo-sobre">
+            <h2>Sobre o Projeto</h2>
+            <p>Este site é o resultado do trabalho desenvolvido para a A3 do curso de Análise e Desenvolvimento de Sistemas. O projeto ajuda universitários a cozinharem de forma fácil e eficiente.</p>
+            <p><strong>Equipe:</strong> Victor Gabriel Medeiros Vieira & Arthur Mazini</p>
+            <button onclick="mostrar('secao-sobre')">Fechar</button>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="card">
+            <img src="strogonoff.jpg" alt="Strogonoff" class="foto-receita">
+            <div class="card-info">
+                <h2>Strogonoff</h2>
+                <div class="botoes">
+                    <button onclick="mostrar('ing-strogo')">Ingredientes</button>
+                    <button onclick="mostrar('prep-strogo')">Modo de Preparo</button>
+                </div>
+                <div id="ing-strogo" class="detalhes" style="display: none;">
+                    <p>400g de Frango, 1 lata de creme de leite, 3 col. ketchup, 1 col. mostarda, champignon, cebola e alho.</p>
+                </div>
+                <div id="prep-strogo" class="detalhes" style="display: none;">
+                    <p>1. Refogue frango, alho e cebola. 2. Adicione ketchup e mostarda. 3. Junte creme de leite sem ferver.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <img src="piamontese.jpg" alt="Piamontese" class="foto-receita">
+            <div class="card-info">
+                <h2>Piamontese</h2>
+                <div class="botoes">
+                    <button onclick="mostrar('ing-piam')">Ingredientes</button>
+                    <button onclick="mostrar('prep-piam')">Modo de Preparo</button>
+                </div>
+                <div id="ing-piam" class="detalhes" style="display: none;">
+                    <p>2 xíc. arroz cozido, 1 caixinha creme de leite, 150g muçarela, 50g parmesão, champignon e manteiga.</p>
+                </div>
+                <div id="prep-piam" class="detalhes" style="display: none;">
+                    <p>1. Refogue champignon na manteiga. 2. Add creme de leite. 3. Misture arroz e queijos até derreter.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <img src="bolonhesa.jpg" alt="Bolonhesa" class="foto-receita">
+            <div class="card-info">
+                <h2>Bolonhesa</h2>
+                <div class="botoes">
+                    <button onclick="mostrar('ing-bolo')">Ingredientes</button>
+                    <button onclick="mostrar('prep-bolo')">Modo de Preparo</button>
+                </div>
+                <div id="ing-bolo" class="detalhes" style="display: none;">
+                    <p>500g carne moída, 1 pacote macarrão, 1 lata polpa tomate, 4 tomates picados, cebola e caldo de carne.</p>
+                </div>
+                <div id="prep-bolo" class="detalhes" style="display: none;">
+                    <p>1. Doure a carne. 2. Refogue com cebola e tomates. 3. Add polpa e caldo. Cozinhe por 10 min.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desenvolvido por Victor Vieira & Arthur Mazini - A3 - Turma de ADS - 2026</p>
+    </footer>
+
+    <script>
+        // Esta função resolve o erro dos botões não funcionarem
+        function mostrar(id) {
+            let elemento = document.getElementById(id);
+            if (elemento.style.display === "none" || elemento.style.display === "") {
+                elemento.style.display = "block";
+            } else {
+                elemento.style.display = "none";
+            }
+        }
+        function aba(nome) { alert("Seção de " + nome + " em breve!"); }
+    </script>
+</body>
+</html>
